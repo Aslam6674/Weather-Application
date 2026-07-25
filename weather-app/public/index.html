@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimbus — Weather Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="weather-clear">
+
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">NIMBUS</span>
+      </div>
+      <div class="unit-toggle">
+        <button class="unit-btn active" data-unit="metric">°C</button>
+        <span class="unit-sep"></span>
+        <button class="unit-btn" data-unit="imperial">°F</button>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-wrap">
+        <div class="search-box" id="searchBox">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Search any city in the world..." autocomplete="off" />
+          <button class="locate-btn" id="locateBtn" title="Use my location">◎</button>
+        </div>
+        <div class="suggestions" id="suggestions"></div>
+      </div>
+    </section>
+
+    <div class="content" id="content">
+
+      <div class="hero-section">
+        <div class="city-info">
+          <div class="city-name" id="cityName">—</div>
+          <div class="city-country" id="cityCountry"></div>
+          <div class="local-time" id="localTime"></div>
+        </div>
+        <div class="temp-display">
+          <div class="weather-icon-large" id="weatherIcon">☁</div>
+          <div class="temp-big" id="tempBig">--</div>
+          <div class="temp-unit-label" id="tempUnitLabel">°C</div>
+        </div>
+        <div class="condition-row">
+          <div class="condition-text" id="conditionText">—</div>
+          <div class="feels-like" id="feelsLike"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" data-delay="0">
+          <div class="stat-icon">💧</div>
+          <div class="stat-value" id="humidity">--</div>
+          <div class="stat-label">Humidity</div>
+        </div>
+        <div class="stat-card" data-delay="1">
+          <div class="stat-icon">🌬</div>
+          <div class="stat-value" id="windSpeed">--</div>
+          <div class="stat-label">Wind</div>
+        </div>
+        <div class="stat-card" data-delay="2">
+          <div class="stat-icon">👁</div>
+          <div class="stat-value" id="visibility">--</div>
+          <div class="stat-label">Visibility</div>
+        </div>
+        <div class="stat-card" data-delay="3">
+          <div class="stat-icon">🌡</div>
+          <div class="stat-value" id="pressure">--</div>
+          <div class="stat-label">Pressure</div>
+        </div>
+        <div class="stat-card" data-delay="4">
+          <div class="stat-icon">🌅</div>
+          <div class="stat-value" id="sunrise">--</div>
+          <div class="stat-label">Sunrise</div>
+        </div>
+        <div class="stat-card" data-delay="5">
+          <div class="stat-icon">🌇</div>
+          <div class="stat-value" id="sunset">--</div>
+          <div class="stat-label">Sunset</div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">AIR QUALITY INDEX</div>
+        <div class="aqi-card">
+          <div class="aqi-meter">
+            <div class="aqi-fill" id="aqiFill"></div>
+            <div class="aqi-thumb" id="aqiThumb"></div>
+          </div>
+          <div class="aqi-labels">
+            <span>Good</span><span>Fair</span><span>Moderate</span><span>Poor</span><span>Very Poor</span>
+          </div>
+          <div class="aqi-value-row">
+            <span class="aqi-badge" id="aqiBadge">Loading...</span>
+            <div class="aqi-pollutants" id="aqiPollutants"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">5-DAY FORECAST</div>
+        <div class="forecast-strip" id="forecastStrip"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">HOURLY TODAY</div>
+        <div class="hourly-scroll" id="hourlyScroll"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">RECENT SEARCHES</div>
+        <div class="recent-cities" id="recentCities"></div>
+      </div>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">◈</div>
+      <div class="empty-title">NIMBUS</div>
+      <div class="empty-sub">Search a city or use your location to get started</div>
+      <button class="empty-locate-btn" id="emptyLocateBtn">Use My Location</button>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="loader-ring"></div>
+      <div class="loader-text">Fetching weather...</div>
+    </div>
+
+    <div class="error-toast" id="errorToast"></div>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
